@@ -1,0 +1,211 @@
+[gd_resource type="SpriteFrames" load_steps=31 format=3 uid="uid://bbjvw0xd36hmq"]
+
+[ext_resource type="Texture2D" uid="uid://chtn7672ebovk" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/back_lightning/area_attack_0048.png" id="1_mupgh"]
+[ext_resource type="Texture2D" uid="uid://4p1a46apnejj" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/back_lightning/area_attack_0050.png" id="2_rs7ds"]
+[ext_resource type="Texture2D" uid="uid://noqfrynnr0tg" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/back_lightning/area_attack_0053.png" id="3_wa8xn"]
+[ext_resource type="Texture2D" uid="uid://bf5xkwjrb20vw" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/back_lightning/area_attack_0055.png" id="4_peya0"]
+[ext_resource type="Texture2D" uid="uid://ctic1oxrwcdd2" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/back_lightning/area_attack_0057.png" id="5_88rxt"]
+[ext_resource type="Texture2D" uid="uid://ml5jbhwr7570" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/back_lightning/area_attack_0059.png" id="6_vl50o"]
+[ext_resource type="Texture2D" uid="uid://bfrbfttawgl32" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/back_lightning/area_attack_0061.png" id="7_4kqyv"]
+[ext_resource type="Texture2D" uid="uid://udyeh8tnbllp" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/back_lightning/area_attack_0063.png" id="8_hjlog"]
+[ext_resource type="Texture2D" uid="uid://6hjndkfyittj" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0045.png" id="10_n52mu"]
+[ext_resource type="Texture2D" uid="uid://bapj2jkl7riog" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0048.png" id="11_srcdg"]
+[ext_resource type="Texture2D" uid="uid://bgkvasdgcm7si" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0050.png" id="12_1iggb"]
+[ext_resource type="Texture2D" uid="uid://cg5qsdsy84a8l" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0052.png" id="13_88onq"]
+[ext_resource type="Texture2D" uid="uid://bce2b0vt4dn2d" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0054.png" id="14_o2qkl"]
+[ext_resource type="Texture2D" uid="uid://dgan06go5hgwc" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0056.png" id="15_5iddm"]
+[ext_resource type="Texture2D" uid="uid://bvcuh41oqsf2q" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0057.png" id="16_styt4"]
+[ext_resource type="Texture2D" uid="uid://6p3iuvkhbv8g" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0060.png" id="17_uktik"]
+[ext_resource type="Texture2D" uid="uid://cbekwohlik13k" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0061.png" id="18_unjjq"]
+[ext_resource type="Texture2D" uid="uid://cjj1msslcjcp5" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0064.png" id="19_d6ud2"]
+[ext_resource type="Texture2D" uid="uid://b34so7wmrtpxy" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0066.png" id="20_y4phb"]
+[ext_resource type="Texture2D" uid="uid://wvwig7k5u27x" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0068.png" id="21_axqf2"]
+[ext_resource type="Texture2D" uid="uid://d3l3uunpus3ad" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/front_lightning/area_attack_0065.png" id="22_5hr2s"]
+[ext_resource type="Texture2D" uid="uid://f0uodnqhrben" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/back_ligthning/grenade_finisher0070.png" id="22_iy21g"]
+[ext_resource type="Texture2D" uid="uid://6ihmhn31s2pg" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/front_lightning/area_attack_0068.png" id="23_ytmql"]
+[ext_resource type="Texture2D" uid="uid://ci6leh8iy6ar0" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/front_lightning/area_attack_0070.png" id="24_keul8"]
+[ext_resource type="Texture2D" uid="uid://c34domd77jj6f" path="res://characters/enemies/tax_man/resources/sprites/attacks/area_attack/front_lightning/area_attack_0071.png" id="25_utskc"]
+[ext_resource type="Texture2D" uid="uid://cawphbhfjmfyl" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/front_lightning/grenade_finisher0071.png" id="27_ta2u0"]
+[ext_resource type="Texture2D" uid="uid://bqsk7xjdivbyu" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/front_lightning/grenade_finisher0074.png" id="28_8bo20"]
+[ext_resource type="Texture2D" uid="uid://7moh4x72nugt" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/front_lightning/grenade_finisher0075.png" id="29_csruk"]
+[ext_resource type="Texture2D" uid="uid://bwqaah80w6xo2" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/front_lightning/grenade_finisher0076.png" id="30_o5q6k"]
+[ext_resource type="Texture2D" uid="uid://chdj34321bwy0" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/front_lightning/grenade_finisher0077.png" id="31_xgnbw"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mupgh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_mupgh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rs7ds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rs7ds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rs7ds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wa8xn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wa8xn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_peya0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_peya0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_88rxt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_88rxt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vl50o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vl50o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4kqyv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4kqyv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hjlog")
+}],
+"loop": false,
+"name": &"back_lightning",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_n52mu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_n52mu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_n52mu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_srcdg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_srcdg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_1iggb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_1iggb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_88onq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_88onq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_o2qkl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_o2qkl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_5iddm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_styt4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_styt4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_styt4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_uktik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_unjjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_unjjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_unjjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_d6ud2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_d6ud2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_y4phb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_y4phb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_axqf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_axqf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_iy21g")
+}],
+"loop": true,
+"name": &"back_lightning_explosion",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_5hr2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_ytmql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_ytmql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_keul8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_utskc")
+}],
+"loop": false,
+"name": &"front_lightining",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_ta2u0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_8bo20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_csruk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_o5q6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_xgnbw")
+}],
+"loop": true,
+"name": &"front_lightining_explostion",
+"speed": 5.0
+}]

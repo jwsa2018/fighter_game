@@ -1,0 +1,377 @@
+[gd_scene load_steps=31 format=3 uid="uid://dwgxqe6h48x4e"]
+
+[ext_resource type="PackedScene" uid="uid://dkels061mhrsg" path="res://addons/quiver.beat_em_up/characters/quiver_character_base.tscn" id="1_pigv0"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/tax_man.gd" id="2_wtxta"]
+[ext_resource type="PackedScene" uid="uid://buwjcb4k4t0lp" path="res://characters/enemies/tax_man/tax_man_skin.tscn" id="3_0tid4"]
+[ext_resource type="Resource" uid="uid://bjbxqlhg6r7fw" path="res://characters/enemies/tax_man/resources/tax_man_attributes.tres" id="3_3jl8s"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/action_states/quiver_action_ground.gd" id="4_kio4a"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/tax_man_state_machine.gd" id="5_2or4r"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/action_states/ground_actions/quiver_action_move.gd" id="5_5ic7l"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/action_states/ground_actions/move_actions/quiver_action_follow.gd" id="6_45ydq"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/action_states/ground_actions/move_actions/quiver_action_idle_ai.gd" id="7_ohh3m"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/action_states/quiver_action_attack.gd" id="10_ptkg4"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/resources/custom_states/taxman_hurt.gd" id="11_6u64b"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/action_states/quiver_action_die_ai.gd" id="11_7kn5i"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/resources/custom_states/dash_attack_action.gd" id="11_f2uve"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/resources/custom_states/knockout_kneeled_action.gd" id="12_4lwgy"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/ai/states/quiver_ai_wait.gd" id="13_oq38d"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/resources/custom_states/seated.gd" id="14_feq3t"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/tax_man_ai_state_machine.gd" id="15_ylsp3"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/ai/states/quiver_ai_choose_random_behavior.gd" id="17_5k63d"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/ai/states/quiver_ai_go_to_position.gd" id="17_7i618"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/ai/states/quiver_ai_state_group.gd" id="18_jvunq"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/utilities/custom_nodes/state_machines/quiver_state_sequence.gd" id="18_thg3o"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/ai/states/quiver_ai_chase_closest_player.gd" id="19_3m5ed"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/ai/states/quiver_ai_call_attack.gd" id="20_38efy"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/ai/states/quiver_ai_align_to_closest_player.gd" id="21_ghwwy"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/ai/states/quiver_ai_wait_for_state.gd" id="22_wmall"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/characters/ai/states/quiver_ai_go_to_closest_position.gd" id="24_jvcip"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/utilities/custom_nodes/quiver_debug_property_label.gd" id="25_7uuvm"]
+[ext_resource type="Theme" uid="uid://cdal82kcse624" path="res://ui/_base/theme_debug.tres" id="26_sum7q"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/resources/wait_debug_label.gd" id="27_dlvh8"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ntaek"]
+radius = 18.0
+height = 278.0
+
+[node name="TaxMan" instance=ExtResource("1_pigv0")]
+collision_layer = 16
+collision_mask = 14
+script = ExtResource("2_wtxta")
+should_start_seated = false
+_max_damage_in_one_combo = 0.1
+health_threshold_phase_one = 1.0
+health_threshold_phase_two = 0.5
+health_threshold_phase_three = 0.15
+health_threshold_phase_die = 0.0
+_path_ai_state_machine = NodePath("AiStateMachine")
+_debug_draw_lane_limits = false
+_attributes = ExtResource("3_3jl8s")
+
+[node name="Skin" parent="." index="0" instance=ExtResource("3_0tid4")]
+
+[node name="Collision" type="CollisionShape2D" parent="." index="1"]
+modulate = Color(0, 0.6, 0.701961, 1)
+position = Vector2(0, -8)
+rotation = -1.5708
+shape = SubResource("CapsuleShape2D_ntaek")
+metadata/collision_type = "default"
+
+[node name="StateMachine" parent="." index="2"]
+script = ExtResource("5_2or4r")
+seated_initial_state = NodePath("Seated")
+initial_state = NodePath("Ground/Move/IdleAi")
+should_process_input = false
+
+[node name="Ground" type="Node" parent="StateMachine" index="0"]
+script = ExtResource("4_kio4a")
+_path_hurt = "Ground/Hurt"
+_path_knockout = "Ground/Hurt"
+_path_grabbed = "Ground/AttackRetaliate"
+
+[node name="Move" type="Node" parent="StateMachine/Ground" index="0"]
+script = ExtResource("5_5ic7l")
+_path_jump_state = "Air/Jump/Impulse"
+_path_attack_state = "Ground/Combo1"
+
+[node name="Follow" type="Node" parent="StateMachine/Ground/Move" index="0"]
+script = ExtResource("6_45ydq")
+OFFSET_FROM_TARGET = 280
+_walk_skin_state = &"walk"
+_turn_skin_state = &"turn"
+_path_next_state = "Ground/Move/IdleAi"
+_turning_speed_modifier = 0.6
+
+[node name="IdleAi" type="Node" parent="StateMachine/Ground/Move" index="1"]
+script = ExtResource("7_ohh3m")
+_skin_state = &"idle"
+
+[node name="AttackArea" type="Node" parent="StateMachine/Ground" index="1"]
+script = ExtResource("10_ptkg4")
+_skin_state = &"attack_area"
+_can_combo = false
+_path_next_state = "Ground/Move/IdleAi"
+parent_should_enter = true
+parent_should_exit = true
+parent_should_process = true
+
+[node name="AttackRetaliate" type="Node" parent="StateMachine/Ground" index="2"]
+script = ExtResource("10_ptkg4")
+_skin_state = &"retaliate"
+_can_combo = false
+_path_next_state = "Ground/Move/IdleAi"
+parent_should_enter = true
+parent_should_exit = true
+parent_should_process = true
+
+[node name="AttackCombo" type="Node" parent="StateMachine/Ground" index="3"]
+script = ExtResource("10_ptkg4")
+_skin_state = &"attack_combo"
+_can_combo = false
+_path_next_state = "Ground/Move/IdleAi"
+parent_should_enter = true
+parent_should_exit = true
+parent_should_process = true
+
+[node name="AttackDash" type="Node" parent="StateMachine/Ground" index="4"]
+script = ExtResource("11_f2uve")
+_dash_skin_state = &"attack_dash_begin"
+_attack_skin_state = &"attack_dash_end"
+_path_next_state = "Ground/Move/IdleAi"
+
+[node name="Hurt" type="Node" parent="StateMachine/Ground" index="5"]
+script = ExtResource("11_6u64b")
+_skin_state_hurt_light = &"hurt_light"
+_skin_state_hurt_medium = &"hurt_medium"
+_skin_state_hurt_knockout = &"hurt_knockout"
+_path_knockout = "Ground/KnockoutKneeled"
+_path_retaliate = "Ground/AttackRetaliate"
+_path_idle = "Ground/Move/IdleAi"
+
+[node name="KnockoutKneeled" type="Node" parent="StateMachine/Ground" index="6"]
+script = ExtResource("12_4lwgy")
+_skin_state = &"knockout_kneeled"
+_path_attack_area = "Ground/AttackArea"
+_path_die = "DieAi"
+
+[node name="DieAi" type="Node" parent="StateMachine" index="1"]
+script = ExtResource("11_7kn5i")
+_skin_state = &"death_explosion"
+
+[node name="Seated" type="Node" parent="StateMachine" index="2"]
+script = ExtResource("14_feq3t")
+_path_idle = "Ground/Move/IdleAi"
+_swirl_max = 8
+_swirl_min = 3
+_skin_reveal = &"seated_reveal"
+_skin_swirl = &"seated_swirl"
+_skin_drink = &"seated_drink"
+_skin_laugh = &"seated_laugh"
+_skin_engage = &"seated_engage"
+
+[node name="AiStateMachine" type="Node" parent="." index="3"]
+script = ExtResource("15_ylsp3")
+_max_consecutive_hits = 7
+_ai_state_hurt = "WaitForIdle"
+initial_state = NodePath("WaitForIdle")
+should_process_input = false
+
+[node name="GoToPosition" type="Node" parent="AiStateMachine" index="0"]
+script = ExtResource("17_7i618")
+_path_follow_state = "Ground/Move/Follow"
+_use_node = false
+_fallback_position = Vector2(inf, inf)
+
+[node name="WaitForIdle" type="Node" parent="AiStateMachine" index="1"]
+script = ExtResource("22_wmall")
+_path_ready_state = "Ground/Move/IdleAi"
+
+[node name="Phase1" type="Node" parent="AiStateMachine" index="2"]
+script = ExtResource("18_jvunq")
+
+[node name="Wait" type="Node" parent="AiStateMachine/Phase1" index="0"]
+script = ExtResource("13_oq38d")
+_use_range = false
+_wait_time = 1.0
+_min_wait = 3.0
+_max_wait = 6.0
+
+[node name="ChooseRandomAttack" type="Node" parent="AiStateMachine/Phase1" index="1"]
+script = ExtResource("17_5k63d")
+_weights_by_child = {
+"ComboAttack": 1.40816,
+"DashAttack": 0.591839
+}
+
+[node name="ComboAttack" type="Node" parent="AiStateMachine/Phase1/ChooseRandomAttack" index="0"]
+script = ExtResource("18_thg3o")
+
+[node name="ChaseClosestPlayer" type="Node" parent="AiStateMachine/Phase1/ChooseRandomAttack/ComboAttack" index="0"]
+script = ExtResource("19_3m5ed")
+_path_follow_state = "Ground/Move/Follow"
+
+[node name="CallAttack" type="Node" parent="AiStateMachine/Phase1/ChooseRandomAttack/ComboAttack" index="1"]
+script = ExtResource("20_38efy")
+_attack_state_path = "Ground/AttackCombo"
+_fallback_state_path = "Ground/Move/IdleAi"
+
+[node name="DashAttack" type="Node" parent="AiStateMachine/Phase1/ChooseRandomAttack" index="1"]
+script = ExtResource("18_thg3o")
+
+[node name="GoToClosestPosition" type="Node" parent="AiStateMachine/Phase1/ChooseRandomAttack/DashAttack" index="0" groups=["tm_dash_position_states"]]
+script = ExtResource("24_jvcip")
+_path_follow_state = "Ground/Move/Follow"
+_use_node = false
+_fallback_position = Vector2(inf, inf)
+
+[node name="AlignToClosestPlayer" type="Node" parent="AiStateMachine/Phase1/ChooseRandomAttack/DashAttack" index="1"]
+script = ExtResource("21_ghwwy")
+_path_follow_state = "Ground/Move/Follow"
+
+[node name="CallAttack" type="Node" parent="AiStateMachine/Phase1/ChooseRandomAttack/DashAttack" index="2"]
+script = ExtResource("20_38efy")
+_attack_state_path = "Ground/AttackDash"
+_fallback_state_path = "Ground/Move/IdleAi"
+
+[node name="Phase2" type="Node" parent="AiStateMachine" index="3"]
+script = ExtResource("18_jvunq")
+
+[node name="Wait" type="Node" parent="AiStateMachine/Phase2" index="0"]
+script = ExtResource("13_oq38d")
+_use_range = true
+_wait_time = 1.0
+_min_wait = 0.5
+_max_wait = 1.0
+
+[node name="ChooseRandomAttack" type="Node" parent="AiStateMachine/Phase2" index="1"]
+script = ExtResource("17_5k63d")
+_weights_by_child = {
+"AreaAttack": 0.60801,
+"ComboAttack": 1.19884,
+"DashAttack": 1.19315
+}
+
+[node name="ComboAttack" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack" index="0"]
+script = ExtResource("18_thg3o")
+
+[node name="ChaseClosestPlayer" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack/ComboAttack" index="0"]
+script = ExtResource("19_3m5ed")
+_path_follow_state = "Ground/Move/Follow"
+
+[node name="CallAttack" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack/ComboAttack" index="1"]
+script = ExtResource("20_38efy")
+_attack_state_path = "Ground/AttackCombo"
+_fallback_state_path = "Ground/Move/IdleAi"
+
+[node name="DashAttack" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack" index="1"]
+script = ExtResource("18_thg3o")
+
+[node name="GoToClosestPosition" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack/DashAttack" index="0" groups=["tm_dash_position_states"]]
+script = ExtResource("24_jvcip")
+_path_follow_state = "Ground/Move/Follow"
+_use_node = false
+_fallback_position = Vector2(inf, inf)
+
+[node name="AlignToClosestPlayer" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack/DashAttack" index="1"]
+script = ExtResource("21_ghwwy")
+_path_follow_state = "Ground/Move/Follow"
+
+[node name="CallAttack" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack/DashAttack" index="2"]
+script = ExtResource("20_38efy")
+_attack_state_path = "Ground/AttackDash"
+_fallback_state_path = "Ground/Move/IdleAi"
+
+[node name="AreaAttack" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack" index="2"]
+script = ExtResource("18_thg3o")
+
+[node name="ChaseClosestPlayer" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack/AreaAttack" index="0"]
+script = ExtResource("19_3m5ed")
+_path_follow_state = "Ground/Move/Follow"
+
+[node name="CallAttack" type="Node" parent="AiStateMachine/Phase2/ChooseRandomAttack/AreaAttack" index="1"]
+script = ExtResource("20_38efy")
+_attack_state_path = "Ground/AttackArea"
+_fallback_state_path = "Ground/Move/IdleAi"
+
+[node name="Phase3" type="Node" parent="AiStateMachine" index="4"]
+script = ExtResource("18_jvunq")
+
+[node name="Wait" type="Node" parent="AiStateMachine/Phase3" index="0"]
+script = ExtResource("13_oq38d")
+_use_range = true
+_wait_time = 0.0
+_min_wait = 0.2
+_max_wait = 0.7
+
+[node name="ChooseRandomAttack" type="Node" parent="AiStateMachine/Phase3" index="1"]
+script = ExtResource("17_5k63d")
+_weights_by_child = {
+"AreaAttack": 0.892046,
+"ComboAttack": 0.608845,
+"DashAttack": 1.49911
+}
+
+[node name="ComboAttack" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack" index="0"]
+script = ExtResource("18_thg3o")
+
+[node name="ChaseClosestPlayer" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack/ComboAttack" index="0"]
+script = ExtResource("19_3m5ed")
+_path_follow_state = "Ground/Move/Follow"
+
+[node name="CallAttack" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack/ComboAttack" index="1"]
+script = ExtResource("20_38efy")
+_attack_state_path = "Ground/AttackCombo"
+_fallback_state_path = "Ground/Move/IdleAi"
+
+[node name="DashAttack" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack" index="1"]
+script = ExtResource("18_thg3o")
+
+[node name="GoToClosestPosition" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack/DashAttack" index="0" groups=["tm_dash_position_states"]]
+script = ExtResource("24_jvcip")
+_path_follow_state = "Ground/Move/Follow"
+_use_node = false
+_fallback_position = Vector2(inf, inf)
+
+[node name="AlignToClosestPlayer" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack/DashAttack" index="1"]
+script = ExtResource("21_ghwwy")
+_path_follow_state = "Ground/Move/Follow"
+
+[node name="CallAttack" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack/DashAttack" index="2"]
+script = ExtResource("20_38efy")
+_attack_state_path = "Ground/AttackDash"
+_fallback_state_path = "Ground/Move/IdleAi"
+
+[node name="AreaAttack" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack" index="2"]
+script = ExtResource("18_thg3o")
+
+[node name="ChaseClosestPlayer" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack/AreaAttack" index="0"]
+script = ExtResource("19_3m5ed")
+_path_follow_state = "Ground/Move/Follow"
+
+[node name="CallAttack" type="Node" parent="AiStateMachine/Phase3/ChooseRandomAttack/AreaAttack" index="1"]
+script = ExtResource("20_38efy")
+_attack_state_path = "Ground/AttackArea"
+_fallback_state_path = "Ground/Move/IdleAi"
+
+[node name="DebugLabels" type="VBoxContainer" parent="." index="4"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 161.0
+offset_top = -311.0
+offset_right = 409.0
+offset_bottom = -234.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("26_sum7q")
+alignment = 1
+
+[node name="StateMachine" type="Label" parent="DebugLabels" index="0"]
+layout_mode = 2
+script = ExtResource("25_7uuvm")
+path_reference = NodePath("../../StateMachine")
+properties = PackedStringArray("state_name")
+
+[node name="AiStateMachine" type="Label" parent="DebugLabels" index="1"]
+layout_mode = 2
+script = ExtResource("25_7uuvm")
+path_reference = NodePath("../../AiStateMachine")
+properties = PackedStringArray("state_name", "_consecutive_hits")
+
+[node name="Wait" type="Label" parent="DebugLabels" index="2"]
+layout_mode = 2
+script = ExtResource("27_dlvh8")
+properties = PackedStringArray("time_left")
+
+[connection signal="phase_changed_to" from="." to="AiStateMachine" method="_on_tax_man_phase_changed_to"]
+[connection signal="phase_changed_to" from="." to="DebugLabels/Wait" method="_on_tax_man_phase_changed_to"]
+[connection signal="attack_movement_ended" from="Skin" to="StateMachine/Ground/AttackDash" method="_on_skin_attack_movement_ended"]
+[connection signal="attack_movement_started" from="Skin" to="StateMachine/Ground/AttackDash" method="_on_skin_attack_movement_started"]
+[connection signal="dash_attack_failed" from="Skin" to="StateMachine/Ground/AttackDash" method="_on_skin_dash_attack_failed"]
+[connection signal="dash_attack_succeeded" from="Skin" to="StateMachine/Ground/AttackDash" method="_on_skin_dash_attack_succeeded"]
+[connection signal="skin_animation_finished" from="Skin" to="StateMachine/Ground/AttackDash" method="_on_skin_animation_finished"]
+[connection signal="skin_animation_finished" from="Skin" to="StateMachine/Ground/Hurt" method="_on_skin_skin_animation_finished"]
+[connection signal="skin_animation_finished" from="Skin" to="StateMachine/Ground/KnockoutKneeled" method="_on_skin_skin_animation_finished"]

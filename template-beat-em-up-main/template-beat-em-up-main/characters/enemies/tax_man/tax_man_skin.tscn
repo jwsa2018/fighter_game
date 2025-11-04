@@ -1,0 +1,335 @@
+[gd_scene load_steps=37 format=3 uid="uid://buwjcb4k4t0lp"]
+
+[ext_resource type="PackedScene" uid="uid://bkfvltx0n6b8y" path="res://addons/quiver.beat_em_up/characters/quiver_character_skin_base.tscn" id="1_vkbuf"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/tax_man_skin.gd" id="2_bwf0i"]
+[ext_resource type="Resource" uid="uid://bjbxqlhg6r7fw" path="res://characters/enemies/tax_man/resources/tax_man_attributes.tres" id="3_b4sly"]
+[ext_resource type="Animation" uid="uid://boqdhkm1v020k" path="res://characters/enemies/tax_man/resources/animations/RESET.tres" id="3_jttlv"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://ccthcaakgim08" path="res://characters/enemies/tax_man/resources/tax_man_animation_tree_root.tres" id="3_l0y1t"]
+[ext_resource type="AnimationLibrary" path="res://characters/enemies/tax_man/resources/tax_man_anim_library.tres" id="3_o8ek5"]
+[ext_resource type="SpriteFrames" uid="uid://rrn5345j7lyc" path="res://characters/enemies/tax_man/resources/sprite_frames/tax_man_sprite_frames.tres" id="4_2vvsa"]
+[ext_resource type="SpriteFrames" uid="uid://bbjvw0xd36hmq" path="res://characters/enemies/tax_man/resources/sprite_frames/tax_man_lightining_sprite_frames.tres" id="4_6fblr"]
+[ext_resource type="Shader" path="res://characters/enemies/tax_man/resources/silhouette.gdshader" id="6_5x5ps"]
+[ext_resource type="SpriteFrames" uid="uid://m1i3hrqtb05u" path="res://characters/enemies/tax_man/resources/sprite_frames/tax_man_ground_lightining_sprite_frames.tres" id="6_nrudn"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/combat/collision_areas/quiver_hurt_box.gd" id="10_r6q6q"]
+[ext_resource type="Script" path="res://characters/enemies/tax_man/resources/custom_states/steated_preview.gd" id="10_sp0k2"]
+[ext_resource type="Texture2D" uid="uid://iwtqurgemgtv" path="res://characters/enemies/tax_man/resources/sprites/attacks/grenade_death/grenade_pins.png" id="12_kopjc"]
+[ext_resource type="SpriteFrames" uid="uid://cq00c1s261tnx" path="res://characters/enemies/tax_man/resources/sprite_frames/tax_man_smoke_rings_sprite_frames.tres" id="12_saac3"]
+[ext_resource type="Script" path="res://addons/quiver.beat_em_up/combat/collision_areas/quiver_hit_box.gd" id="13_nokxb"]
+[ext_resource type="Resource" uid="uid://bjtuh8xbdj64a" path="res://characters/enemies/tax_man/resources/attacks/lightining_attack_data.tres" id="14_kc7ha"]
+[ext_resource type="Resource" uid="uid://dkaaoscp08m6e" path="res://characters/enemies/tax_man/resources/attacks/area_attack_data.tres" id="15_4lyjr"]
+[ext_resource type="Resource" uid="uid://cc7cqj03vhk0p" path="res://characters/enemies/tax_man/resources/attacks/combo1_attack_data.tres" id="16_ey7s6"]
+[ext_resource type="Resource" uid="uid://d3ilcnh4ibqkp" path="res://characters/enemies/tax_man/resources/attacks/combo2_attack_data.tres" id="17_rbk5w"]
+[ext_resource type="SpriteFrames" uid="uid://dt7p27emy0i28" path="res://characters/enemies/tax_man/resources/sprite_frames/tax_man_coins_sprite_frames.tres" id="17_t0jcd"]
+[ext_resource type="Resource" uid="uid://b4tidt0k74tjt" path="res://characters/enemies/tax_man/resources/attacks/combo3_attack_data.tres" id="18_ynnty"]
+[ext_resource type="Resource" uid="uid://xqvyoty7t4hm" path="res://characters/enemies/tax_man/resources/attacks/dash_attack_data.tres" id="19_io51d"]
+[ext_resource type="SpriteFrames" uid="uid://c144gv4rqyhdq" path="res://characters/enemies/tax_man/resources/sprite_frames/tax_man_smoke_sprite_frames.tres" id="19_xm1w5"]
+[ext_resource type="Resource" uid="uid://dfj4ujbiw3i45" path="res://characters/enemies/tax_man/resources/attacks/grab_reject_attack_data.tres" id="20_4qg1q"]
+[ext_resource type="SpriteFrames" uid="uid://yhmp6uwgolv4" path="res://characters/enemies/tax_man/resources/sprite_frames/tax_man_explosion_sprite_frames.tres" id="29_l5cjv"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vjek0"]
+_data = {
+"RESET": ExtResource("3_jttlv")
+}
+
+[sub_resource type="AnimationNodeStateMachinePlayback" id="AnimationNodeStateMachinePlayback_1gmi8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lpimj"]
+shader = ExtResource("6_5x5ps")
+shader_parameter/color = Color(0.12549, 0.0313726, 0.0196078, 1)
+shader_parameter/effect_strength = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vd2w"]
+resource_local_to_scene = true
+size = Vector2(211, 518)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmnd1"]
+size = Vector2(93, 416.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jf7kv"]
+size = Vector2(588, 1031)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6nfg2"]
+radius = 210.0
+height = 1360.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bcfg8"]
+size = Vector2(228, 159.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xxs8"]
+size = Vector2(228, 159.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1bjp"]
+size = Vector2(292, 138)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aca1f"]
+size = Vector2(164, 370)
+
+[node name="TaxManSkin" instance=ExtResource("1_vkbuf")]
+position = Vector2(0, -10)
+script = ExtResource("2_bwf0i")
+_path_playback = "parameters/state_machine/playback"
+attributes = ExtResource("3_b4sly")
+skin_direction = -1
+_has_grab = false
+_has_grabbed = false
+metadata/_edit_vertical_guides_ = [-229.0, 217.0, 196.0]
+metadata/_edit_horizontal_guides_ = [21.0, -139.0]
+
+[node name="AnimationPlayer" parent="." index="0" groups=["tax_man_preview"]]
+libraries = {
+"": SubResource("AnimationLibrary_vjek0"),
+"tax_man": ExtResource("3_o8ek5")
+}
+script = ExtResource("10_sp0k2")
+
+[node name="AnimationTree" parent="." index="1"]
+tree_root = ExtResource("3_l0y1t")
+parameters/state_machine/playback = SubResource("AnimationNodeStateMachinePlayback_1gmi8")
+parameters/state_machine/attack_area/blend_position = -1
+parameters/state_machine/attack_combo/blend_position = -1
+parameters/state_machine/attack_dash_begin/blend_position = -1
+parameters/state_machine/attack_dash_end/blend_position = -1
+parameters/state_machine/death_explosion/blend_position = -1
+parameters/state_machine/hurt_knockout/blend_position = -1
+parameters/state_machine/hurt_light/blend_position = -1
+parameters/state_machine/hurt_medium/blend_position = -1
+parameters/state_machine/idle/blend_position = -1
+parameters/state_machine/knockout_kneeled/blend_position = -1
+parameters/state_machine/retaliate/blend_position = -1
+parameters/state_machine/seated_drink/blend_position = -1
+parameters/state_machine/seated_engage/blend_position = -1
+parameters/state_machine/seated_laugh/blend_position = -1
+parameters/state_machine/seated_reveal/blend_position = -1
+parameters/state_machine/seated_swirl/blend_position = -1
+parameters/state_machine/turn/blend_position = -1
+parameters/state_machine/walk/blend_position = -1
+parameters/time_scale/scale = 1.0
+
+[node name="Lightining" type="AnimatedSprite2D" parent="." index="2"]
+visible = false
+position = Vector2(202, -512)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_6fblr")
+animation = &"back_lightning_explosion"
+
+[node name="Body" type="AnimatedSprite2D" parent="." index="3"]
+material = SubResource("ShaderMaterial_lpimj")
+position = Vector2(0, -250)
+sprite_frames = ExtResource("4_2vvsa")
+animation = &"idle"
+
+[node name="GroundLightining" type="AnimatedSprite2D" parent="Body" index="0"]
+visible = false
+show_behind_parent = true
+position = Vector2(38, 474)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("6_nrudn")
+animation = &"area_attak"
+
+[node name="Smoke" type="AnimatedSprite2D" parent="Body/GroundLightining" index="0"]
+visible = false
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("12_saac3")
+
+[node name="QuiverHurtBox" type="Area2D" parent="Body" index="1"]
+collision_layer = 8192
+collision_mask = 1280
+monitorable = false
+script = ExtResource("10_r6q6q")
+character_type = 1
+metadata/collision_type = "enemy_hurt_box"
+
+[node name="HurtBoxShape" type="CollisionShape2D" parent="Body/QuiverHurtBox" index="0"]
+modulate = Color(0, 0.0666667, 0.701961, 1)
+position = Vector2(34.5, 3)
+shape = SubResource("RectangleShape2D_1vd2w")
+metadata/collision_type = "enemy_hurt_box"
+
+[node name="DashObstacleDetector" type="Area2D" parent="Body" index="2"]
+collision_layer = 0
+collision_mask = 7
+input_pickable = false
+metadata/collision_type = "custom"
+
+[node name="DashDetectorShape" type="CollisionShape2D" parent="Body/DashObstacleDetector" index="0"]
+visible = false
+modulate = Color(0, 0.6, 0.701961, 1)
+position = Vector2(-204, 16.625)
+shape = SubResource("RectangleShape2D_gmnd1")
+disabled = true
+metadata/collision_type = "custom"
+
+[node name="GrenadePin1" type="Sprite2D" parent="." index="4"]
+visible = false
+position = Vector2(-385, -538)
+rotation = 0.700705
+texture = ExtResource("12_kopjc")
+
+[node name="GrenadePin2" type="Sprite2D" parent="." index="5"]
+visible = false
+position = Vector2(442, -414)
+rotation = -0.400736
+texture = ExtResource("12_kopjc")
+flip_h = true
+
+[node name="FrontLightining" type="AnimatedSprite2D" parent="." index="6"]
+visible = false
+position = Vector2(77, -551)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_6fblr")
+animation = &"front_lightining_explostion"
+
+[node name="SmokeVertical" type="AnimatedSprite2D" parent="." index="7"]
+visible = false
+position = Vector2(758, -747)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("19_xm1w5")
+animation = &"vertical_grenade"
+
+[node name="Explosion" type="AnimatedSprite2D" parent="." index="8"]
+visible = false
+position = Vector2(135, -486)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("29_l5cjv")
+animation = &"grenade"
+
+[node name="Coins" type="AnimatedSprite2D" parent="." index="9"]
+visible = false
+position = Vector2(62, -211)
+sprite_frames = ExtResource("17_t0jcd")
+
+[node name="SmokeHorizontal" type="AnimatedSprite2D" parent="." index="10"]
+visible = false
+position = Vector2(62, -211)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("19_xm1w5")
+animation = &"horizontal"
+
+[node name="Positions" type="Node2D" parent="." index="11"]
+
+[node name="ScorchSpawn" type="Marker2D" parent="Positions" index="0"]
+position = Vector2(24, 160)
+
+[node name="Attacks" type="Node2D" parent="." index="12"]
+
+[node name="Lightining" type="Area2D" parent="Attacks" index="0"]
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_nokxb")
+character_type = 1
+attack_data = ExtResource("14_kc7ha")
+metadata/collision_type = "enemy_hit_box"
+
+[node name="LigthtiningShape" type="CollisionShape2D" parent="Attacks/Lightining" index="0"]
+visible = false
+modulate = Color(1, 0.2, 0.101961, 1)
+position = Vector2(-62, -425.5)
+shape = SubResource("RectangleShape2D_jf7kv")
+disabled = true
+metadata/collision_type = "enemy_hit_box"
+
+[node name="AreaAttack" type="Area2D" parent="Attacks" index="1"]
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_nokxb")
+character_type = 1
+attack_data = ExtResource("15_4lyjr")
+metadata/collision_type = "enemy_hit_box"
+
+[node name="AreaAttackShape" type="CollisionShape2D" parent="Attacks/AreaAttack" index="0"]
+visible = false
+modulate = Color(1, 0.2, 0.101961, 1)
+rotation = -1.5708
+shape = SubResource("CapsuleShape2D_6nfg2")
+disabled = true
+metadata/collision_type = "enemy_hit_box"
+
+[node name="ComboHit1" type="Area2D" parent="Attacks" index="2"]
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_nokxb")
+character_type = 1
+attack_data = ExtResource("16_ey7s6")
+metadata/collision_type = "enemy_hit_box"
+
+[node name="ComboHit1Shape" type="CollisionShape2D" parent="Attacks/ComboHit1" index="0"]
+visible = false
+modulate = Color(1, 0.2, 0.101961, 1)
+position = Vector2(-254, -324.75)
+shape = SubResource("RectangleShape2D_bcfg8")
+disabled = true
+metadata/collision_type = "enemy_hit_box"
+
+[node name="ComboHit2" type="Area2D" parent="Attacks" index="3"]
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_nokxb")
+character_type = 1
+attack_data = ExtResource("17_rbk5w")
+metadata/collision_type = "enemy_hit_box"
+
+[node name="ComboHit2Shape" type="CollisionShape2D" parent="Attacks/ComboHit2" index="0"]
+visible = false
+modulate = Color(1, 0.2, 0.101961, 1)
+position = Vector2(-254, -324.75)
+shape = SubResource("RectangleShape2D_8xxs8")
+disabled = true
+metadata/collision_type = "enemy_hit_box"
+
+[node name="ComboHit3" type="Area2D" parent="Attacks" index="4"]
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_nokxb")
+character_type = 1
+attack_data = ExtResource("18_ynnty")
+metadata/collision_type = "enemy_hit_box"
+
+[node name="ComboHit3Shape" type="CollisionShape2D" parent="Attacks/ComboHit3" index="0"]
+visible = false
+modulate = Color(1, 0.2, 0.101961, 1)
+position = Vector2(-256, -392)
+shape = SubResource("RectangleShape2D_f1bjp")
+disabled = true
+metadata/collision_type = "enemy_hit_box"
+
+[node name="DashAttack" type="Area2D" parent="Attacks" index="5"]
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_nokxb")
+character_type = 1
+attack_data = ExtResource("19_io51d")
+metadata/collision_type = "enemy_hit_box"
+
+[node name="DashAttackShape" type="CollisionShape2D" parent="Attacks/DashAttack" index="0"]
+visible = false
+modulate = Color(1, 0.2, 0.101961, 1)
+position = Vector2(-287, -356)
+rotation = -0.550344
+shape = SubResource("RectangleShape2D_aca1f")
+disabled = true
+metadata/collision_type = "enemy_hit_box"
+
+[node name="Retaliate" type="Area2D" parent="Attacks" index="6"]
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_nokxb")
+character_type = 1
+attack_data = ExtResource("20_4qg1q")
+metadata/collision_type = "enemy_hit_box"
+
+[node name="RetaliateShape" type="CollisionShape2D" parent="Attacks/Retaliate" index="0"]
+visible = false
+modulate = Color(1, 0.2, 0.101961, 1)
+position = Vector2(-287, -356)
+shape = SubResource("RectangleShape2D_aca1f")
+disabled = true
+metadata/collision_type = "enemy_hit_box"
+
+[connection signal="body_entered" from="Body/DashObstacleDetector" to="." method="_on_dash_obstacle_detector_body_entered"]
